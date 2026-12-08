@@ -376,17 +376,91 @@
 // type UserType = Awaited<ReturnType<typeof getUserData>> ; //promise ke andar jo type h usko extract krne k liye Awaited use hota h and ReturnType se function ka return type milta h
 // //we will not generally use it but its good to know about it
 
+//------------------------utility types------------------------------------
+// interface User {
+//     readonly id: number;
+//     name: string;
+//     email: string;
+//     hashedPassword: string;
+//     createdAt: Date;
+//     updatedAt: Date;
+// }
+
+// these are DTO joki User se derive hue hai 
+// type UserRequestBody = Pick<User, "name" | "email" | "id"> ; //only name and email properties are required in the request body
+
+// type UserResponseBody = Omit<User, "hashedPassword" | "createdAt" | "updatedAt" | "id" | "dob"> ; //all properties except hashedPassword are required in the response body
+
+// type UpdateUser = Partial<User>
+//   //readonly id?: number;
+//     // name?: string;
+//     // email?: string;
+//     // hashedPassword?: string;
+//     // createdAt?: Date;
+//     // updatedAt?: Date;
+
+// type ReadOnlyUser = Readonly<User> 
+//     // readonly id: number;
+//     // readonly name: string;
+//     // readonly email: string;
+//     // readonly hashedPassword: string;
+//     // readonly createdAt: Date;
+//     // readonly updatedAt: Date;
+
+//  type RequiredUser = Required<User>
+//  //optional key bhi required hojati hai isme 
+// // const user: RequiredUser = {
+// //     _id: "1",
+// //     email: "alice@example.com",
+// //     hashedPassword: "hashedpassword",
+// //     name: "Alice",
+// //     createdAt: new Date(),
+// //     updatedAt: new Date()
+// // }
+
+
+// const userCache: Record<string, User> = {
+//     //key - string and its value is User type 
+//     "user_1": {
+//         id: 1,
+//         email: "alice@example.com",
+//         hashedPassword: "hashedpassword",
+//         name: "Alice",
+//         createdAt: new Date(),
+//         updatedAt: new Date()
+//     }
+// }
+
+//=============NonNullable======================
+//union literal use case it wil remove null and undefined
+// type Username = string | null | undefined | number | { firstName: string, lastName: string }
+
+// type DefiniteUsername = NonNullable<Username>
 
 
 
+// interface User {
+//     email: string,
+//     name: string,
+//     getName(): string | undefined
+// }
 
+// class UserClass implements User {
+//     readonly email: string
+//     name: string
+//     private readonly role: "admin" | "manager" | "employee"
 
+//     getName(): string | undefined {
+//         console.log(this.role)
+//         return this.name
+//     }
 
+//     constructor(email: string, name: string, role: "admin" | "manager" | "employee") {
+//         this.email = email
+//         this.name = name
+//         this.role = role
+//     }
+// }
 
-
-
-
-
-
-
-
+// const user = new UserClass("alice@example.com", "Alice", "admin")
+// user.getName() ; 
