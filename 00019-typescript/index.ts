@@ -439,28 +439,28 @@
 
 
 
-// interface User {
-//     email: string,
-//     name: string,
-//     getName(): string | undefined
-// }
+export interface User {
+    email: string,
+    name: string,
+    getName(): string | undefined
+}
 
-// class UserClass implements User {
-//     readonly email: string
-//     name: string
-//     private readonly role: "admin" | "manager" | "employee"
+class UserClass implements User {
+    readonly email: string
+    name: string
+    private readonly role: "admin" | "manager" | "employee"
 
-//     getName(): string | undefined {
-//         console.log(this.role)
-//         return this.name
-//     }
+    getName(): string | undefined {
+        console.log(this.role)
+        return this.name
+    }
 
-//     constructor(email: string, name: string, role: "admin" | "manager" | "employee") {
-//         this.email = email
-//         this.name = name
-//         this.role = role
-//     }
-// }
+    constructor(email: string, name: string, role: "admin" | "manager" | "employee") {
+        this.email = email
+        this.name = name
+        this.role = role
+    }
+}
 
-// const user = new UserClass("alice@example.com", "Alice", "admin")
-// user.getName() ; 
+const user = new UserClass("alice@example.com", "Alice", "admin")
+user.getName() ; 
